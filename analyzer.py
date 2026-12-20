@@ -5,30 +5,46 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 
 # This starter skill list can be expanded as you learn more.
+
 SKILL_KEYWORDS = {
     "python": ["python"],
     "java": ["java"],
     "c++": ["c++"],
+    "c": ["c programming", " c "],
     "sql": ["sql", "mysql", "postgresql"],
+    "mongodb": ["mongodb"],
     "machine learning": ["machine learning", "ml"],
     "deep learning": ["deep learning"],
-    "artificial intelligence": ["artificial intelligence", " ai "],
+    "artificial intelligence": ["artificial intelligence"],
     "data analysis": ["data analysis", "data analytics"],
+    "data visualization": ["data visualization"],
+    "statistics": ["statistics", "statistical analysis"],
     "pandas": ["pandas"],
     "numpy": ["numpy"],
     "scikit-learn": ["scikit-learn", "sklearn"],
     "tensorflow": ["tensorflow"],
     "pytorch": ["pytorch"],
     "power bi": ["power bi"],
+    "tableau": ["tableau"],
     "excel": ["excel", "microsoft excel"],
+    "matplotlib": ["matplotlib"],
+    "seaborn": ["seaborn"],
+    "plotly": ["plotly"],
+    "nlp": ["natural language processing", "nlp"],
+    "generative ai": ["generative ai"],
+    "llm": ["large language model", "llm"],
     "html": ["html"],
     "css": ["css"],
     "javascript": ["javascript"],
     "react": ["react"],
     "git": ["git", "github"],
-    "communication": ["communication", "communication skills"],
+    "streamlit": ["streamlit"],
+    "flask": ["flask"],
+    "fastapi": ["fastapi"],
+    "communication": ["communication skills", "communication"],
     "problem solving": ["problem solving", "problem-solving"],
 }
+
 
 
 def extract_text_from_pdf(pdf_file):
