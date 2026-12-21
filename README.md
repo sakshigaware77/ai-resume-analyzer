@@ -1,82 +1,82 @@
 # 📄 AI Resume Analyzer
 
-### An intelligent resume analysis tool built with Python and Machine Learning.
+### An intelligent resume analysis tool built using Python, Machine Learning, and NLP techniques.
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Framework-Streamlit-red.svg)](https://streamlit.io/)
-[![Machine Learning](https://img.shields.io/badge/ML-TF--IDF-orange.svg)](https://scikit-learn.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Streamlit](https://img.shields.io/badge/Framework-Streamlit-red)
+![Machine Learning](https://img.shields.io/badge/ML-TF--IDF%20%7C%20Cosine%20Similarity-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 ## 🚀 Overview
 
-**AI Resume Analyzer** is a Python-based web application that helps job seekers evaluate how closely their resumes match a given job description.
+**AI Resume Analyzer** is a Python-based web application that helps job seekers analyze their resumes against specific job descriptions.
 
-The application extracts text from PDF resumes, identifies relevant technical skills, calculates a text-similarity score using TF-IDF and Cosine Similarity, and provides suggestions to improve resume relevance.
+The application extracts text from PDF resumes, identifies relevant technical and professional skills, and calculates a similarity score using **TF-IDF Vectorization and Cosine Similarity**.
 
-It is designed to make the initial resume-review process easier and help candidates identify skills they may need to highlight or develop.
+It also identifies missing skills and provides suggestions to help candidates improve their resume relevance for their desired job roles.
 
-## ✨ Features
+## ✨ Key Features
 
 - **PDF Resume Upload:** Upload resumes in PDF format.
-- **Text Extraction:** Extract readable text from PDF documents.
-- **Skill Detection:** Identify technical and professional skills using keyword matching.
-- **Resume Matching:** Compare resume content against a job description.
-- **Match Score:** Calculate text similarity using TF-IDF and Cosine Similarity.
-- **Missing Skills Identification:** Highlight skills found in the job description but not detected in the resume.
-- **Improvement Suggestions:** Provide practical recommendations for improving resume relevance.
-- **Interactive Dashboard:** View analysis results through a simple Streamlit interface.
+- **Automated Text Extraction:** Extract resume content using PyPDF.
+- **Skill Detection:** Identify technical and professional skills through keyword matching.
+- **Job Description Matching:** Compare resume content with job requirements.
+- **Similarity Score:** Calculate resume and job-description similarity using TF-IDF and Cosine Similarity.
+- **Missing Skills Detection:** Identify important skills mentioned in the job description but not detected in the resume.
+- **Resume Improvement Suggestions:** Generate recommendations to improve resume relevance.
+- **Interactive Dashboard:** Display analysis results through a user-friendly Streamlit interface.
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| Streamlit | Web application interface |
+| Streamlit | Web application development |
 | PyPDF | PDF text extraction |
 | Scikit-learn | TF-IDF and Cosine Similarity |
-| Pandas | Data processing library |
+| Pandas | Data processing and analysis |
 | Git & GitHub | Version control and project hosting |
 
 ## 🏗️ Project Architecture
 
 ```text
-              User
-                |
-                v
-        Upload PDF Resume
-                |
-                v
-          Streamlit UI
-                |
-                v
-        PDF Text Extraction
-                |
-                v
-          Resume Analyzer
-                |
-        +-------+-------+
-        |               |
-        v               v
-   Skill Detection   Job Description
-        |               |
-        +-------+-------+
-                |
-                v
-       TF-IDF Vectorization
-                |
-                v
-       Cosine Similarity
-                |
-                v
-         Match Analysis
-                |
-        +-------+-------+
-        |       |       |
-        v       v       v
-      Score  Skills  Suggestions
-                |
-                v
-        Display Results
+                 User
+                   |
+                   v
+            Upload PDF Resume
+                   |
+                   v
+              Streamlit UI
+                   |
+                   v
+          PDF Text Extraction
+                   |
+                   v
+             Resume Analyzer
+                   |
+           +-------+-------+
+           |               |
+           v               v
+      Skill Detection  Job Description
+           |               |
+           +-------+-------+
+                   |
+                   v
+           TF-IDF Vectorization
+                   |
+                   v
+           Cosine Similarity
+                   |
+                   v
+             Match Analysis
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+        Score   Skills  Suggestions
+                   |
+                   v
+             Display Results
 ```
 
 ## 📂 Project Structure
@@ -84,14 +84,14 @@ It is designed to make the initial resume-review process easier and help candida
 ```text
 ai-resume-analyzer/
 │
-├── app.py                 # Streamlit application
-├── analyzer.py            # Resume analysis logic
-├── requirements.txt       # Project dependencies
-├── README.md              # Project documentation
-├── .gitignore             # Ignored files
+├── app.py
+├── analyzer.py
+├── requirements.txt
+├── README.md
+├── .gitignore
 │
 └── tests/
-    └── test_analyzer.py   # Basic unit tests
+    └── test_analyzer.py
 ```
 
 ## ⚙️ Installation and Setup
@@ -118,13 +118,13 @@ python -m venv .venv
 
 ### 4. Activate the virtual environment
 
-For Windows PowerShell:
+**Windows PowerShell:**
 
-```powershell
+```bash
 .venv\Scripts\Activate.ps1
 ```
 
-For macOS/Linux:
+**macOS/Linux:**
 
 ```bash
 source .venv/bin/activate
@@ -142,71 +142,70 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-The application will open in your browser, usually at:
+Open the following URL in your browser:
 
 ```text
 http://localhost:8501
 ```
 
-## 🧠 How Does It Work?
+## 🧠 How It Works
 
-### 1. Resume Text Extraction
+The application follows these steps to analyze a resume:
 
-The application uses PyPDF to extract readable text from the uploaded PDF resume.
+**1. Resume Upload and Text Extraction**
 
-### 2. Skill Detection
+The user uploads a PDF resume. PyPDF extracts readable text from the document.
 
-The extracted resume text is compared against a predefined skill keyword dictionary.
+**2. Skill Detection**
 
-### 3. Text Vectorization
+The extracted resume text is checked against a predefined collection of technical and professional skills.
 
-TF-IDF (Term Frequency-Inverse Document Frequency) converts the resume and job description into numerical feature vectors.
+**3. Text Preprocessing and Vectorization**
 
-### 4. Similarity Calculation
+TF-IDF (Term Frequency-Inverse Document Frequency) converts the resume and job description into numerical vectors.
 
-Cosine Similarity measures the similarity between the two text vectors.
+**4. Similarity Calculation**
 
-### 5. Result Generation
+Cosine Similarity measures how closely the resume content matches the job description.
 
-The application displays:
+**5. Result Generation**
 
-- Resume and job-description text similarity.
-- Skills found in both documents.
-- Skills in the job description that were not detected in the resume.
-- Suggestions for improving resume relevance.
+The application generates an analysis containing:
+
+- Resume similarity percentage.
+- Matched skills.
+- Missing skills.
+- Resume improvement suggestions.
 
 ## 📊 Analysis Output
 
-The application provides the following results:
-
 | Output | Description |
 |---|---|
-| Match Score | Text similarity percentage |
-| Matched Skills | Skills detected in both documents |
-| Missing Skills | Job-description skills not detected in the resume |
+| Match Score | Percentage representing text similarity |
+| Matched Skills | Skills detected in both resume and job description |
+| Missing Skills | Job-related skills not detected in the resume |
 | Suggestions | Recommendations for improving resume relevance |
 
-**Note:** The match percentage is a text-similarity estimate, not a validated ATS score or a measure of a candidate's actual abilities. Skill detection is keyword-based and may miss synonyms or contextual meaning.
+**Important Note:** The match score is a text-similarity estimate. It is not an official ATS score and does not measure a candidate's actual knowledge or abilities. Skill detection is based on predefined keywords and may not recognize every synonym or contextual meaning.
 
 ## 🔮 Future Enhancements
 
-The following features are planned for future development:
-
 - [ ] Support for DOCX resume uploads.
 - [ ] Advanced NLP-based skill extraction.
-- [ ] AI-powered resume recommendations.
+- [ ] AI-powered resume improvement recommendations.
 - [ ] Resume section analysis.
-- [ ] ATS-friendly resume evaluation.
-- [ ] Downloadable analysis reports.
-- [ ] Improved semantic matching.
+- [ ] Enhanced ATS compatibility analysis.
+- [ ] Downloadable resume analysis reports.
+- [ ] Semantic similarity using advanced NLP models.
 - [ ] Cloud deployment.
 
 ## 🎯 Project Objectives
 
+- Develop a practical Machine Learning-based application.
 - Simplify the initial resume-review process.
-- Help candidates identify relevant skills.
-- Understand the application of Machine Learning in text analysis.
-- Build practical experience with Python and web application development.
+- Help job seekers identify relevant and missing skills.
+- Apply NLP and text similarity techniques to real-world problems.
+- Gain hands-on experience with Python and web application development.
 
 ## 👩‍💻 Author
 
@@ -218,9 +217,9 @@ GitHub: [@sakshigaware77](https://github.com/sakshigaware77)
 
 ## 🤝 Contributions
 
-Suggestions and contributions are welcome!
+Suggestions, improvements, and contributions are welcome!
 
-If you find an issue or have an idea to improve this project, feel free to open an issue or submit a pull request.
+Feel free to open an issue or submit a pull request.
 
 ## 📜 License
 
